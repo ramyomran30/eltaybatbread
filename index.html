@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>El Taybat Bread</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAV (زي ما هو) -->
+<header class="main-header">
+  <button class="menu-btn" onclick="toggleMenu()">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <a class="brand" href="index.html">
+    <img src="assets/logo.png.png">
+  </a>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#hero" onclick="closeMenu()">الرئيسية</a>
+    <a href="#products" onclick="closeMenu()">المنتجات</a>
+    <a href="#delivery">إزاي بنوصلك الخبز</a>
+    <a href="#why" onclick="closeMenu()">ليه تختارنا</a>
+    <a href="about.html" onclick="closeMenu()">اعرف عنا</a>
+    <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-6 order-lg-2">
+        <img src="assets/ChatGPT Image May 2, 2026, 12_11_42 PM.png" class="hero-img">
+      </div>
+
+      <div class="col-lg-6 order-lg-1 hero-text">
+        <h1 class="hero-text">خبز صحي بدقيق الحبة الكاملة يوصل لحد باب بيتك كل يوم</h1>
+
+        <p class="hero-subtext">
+          خبز طازة يوميًا من دقيق الحبة الكاملة 100% • غني بالألياف •  بدون مواد حافظة  
+          توصيل يومي ثابت لحد باب بيتك • اشتراك أسبوعي أو شهري
+        </p>
+
+        <button class="btn-hero" onclick="scrollToProducts()">
+          ابدأ اشتراكك الآن
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+  <div class="container">
+
+   <h2 class="section-title custom-title">
+  <span class="line"></span>
+  اختار الباقة المناسبة ليك
+  <span class="line"></span>
+</h2>
+
+   <div class="row g-4">
+
+  <!-- 10 بلدي -->
+  <div class="col-lg-3 col-md-6 col-6">
+    <a href="product-details.html?name=10 رغيف بلدي مخبوز بدقيق الحبة الكاملة&price=510"
+    class="product-card">
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          10 رغيف بلدي
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            510 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 560 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- 20 بلدي -->
+  <div class="col-lg-3 col-md-6 col-6">
+
+    <a href="product-details.html?name=20 رغيف بلدي مخبوز بدقيق الحبة الكاملة&price=840"
+    class="product-card">
+
+      <span class="badge-card">
+        الأكثر طلبًا
+      </span>
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          20 رغيف بلدي
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            840 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 1020 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+  <!-- 30 بلدي -->
+  <div class="col-lg-3 col-md-6 col-6">
+    <a href="product-details.html?name=30 رغيف بلدي مخبوز بدقيق الحبة الكاملة&price=1260"
+    class="product-card">
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          30 رغيف بلدي
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            1260 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 1530 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- 40 بلدي -->
+  <div class="col-lg-3 col-md-6 col-6">
+
+    <a href="product-details.html?name=40 رغيف بلدي مخبوز بدقيق الحبة الكاملة&price=1610"
+    class="product-card">
+
+      <span class="badge-card">
+        الأكثر توفيرًا
+      </span>
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          40 رغيف بلدي
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            1610 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 2040 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+  <!-- توست -->
+  <div class="col-lg-3 col-md-6 col-6">
+    <a href="product-details2.html?name=بار توست مخبوز بدقيق الحبة الكاملة&price=520"
+    class="product-card">
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          بار توست
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+         <div class="price-box">
+
+          <span class="price-weekly">
+            520 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 570 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+      </div>
+
+    </a>
+  </div>
+
+  <!-- 10 فينو -->
+  <div class="col-lg-3 col-md-6 col-6">
+    <a href="product-details3.html?name=10 رغيف فينو مخبوز بدقيق الحبة الكاملة&price=510"
+    class="product-card">
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          10 رغيف فينو
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            510 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 560 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- 20 فينو -->
+  <div class="col-lg-3 col-md-6 col-6">
+
+    <a href="product-details3.html?name=20 رغيف فينو مخبوز بدقيق الحبة الكاملة&price=840"
+    class="product-card">
+
+      <span class="badge-card">
+        الأكثر طلبًا
+      </span>
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          20 رغيف فينو
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            840 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 1020 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+  <!-- 30 فينو -->
+  <div class="col-lg-3 col-md-6 col-6">
+    <a href="product-details3.html?name=30 رغيف فينو مخبوز بدقيق الحبة الكاملة&price=1260"
+    class="product-card">
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          30 رغيف فينو
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            1260 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 1530 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+  </div>
+
+  <!-- 40 فينو -->
+  <div class="col-lg-3 col-md-6 col-6">
+
+    <a href="product-details3.html?name=40 رغيف فينو مخبوز بدقيق الحبة الكاملة&price=1610"
+    class="product-card">
+
+      <span class="badge-card">
+        الأكثر توفيرًا
+      </span>
+
+      <img src="assets/product.jpg.png">
+
+      <div class="card-overlay">
+
+        <h5 class="product-title-card">
+          40 رغيف فينو
+          <small>مخبوز بدقيق الحبة الكاملة</small>
+        </h5>
+
+        <div class="price-box">
+
+          <span class="price-weekly">
+            1610 جنيه أسبوعيًا
+          </span>
+
+          <span class="old-price">
+            بدل 2040 جنيه
+          </span>
+
+          <span class="price-note">
+            توصيل يومي مجاني
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</div>
+    </div>
+
+  </div>
+</section>
+<section id="delivery" class="delivery">
+  <div class="container text-center">
+
+   <h2 class="section-title custom-title">
+   <span class="line"></span>
+  إزاي بنوصلك الخبز
+  <span class="line"></span>
+</h2>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-4">
+        <div class="step">
+          <div class="circle">
+            <img src="assets/how1.png">
+          </div>
+          <p>اختار باقتك</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="step">
+          <div class="circle">
+            <img src="assets/how2.png">
+          </div>
+          <p>نخبزه طازج يوميًا</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="step">
+          <div class="circle">
+            <img src="assets/how3.png">
+          </div>
+          <p>نوصله لحد باب بيتك</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- WHY -->
+<section id="why" class="why">
+  <div class="container text-center">
+
+    <h2 class="custom-title">
+  <span class="line"></span>
+  ليه تشتري خبز الطيبات ؟
+  <span class="line"></span>
+</h2>
+
+    <p class="p">
+      مش مجرد عيش… إحنا بنقدملك نظام يومي يريحك ويوفر لك جودة ثابتة كل يوم.<br><br>
+
+      ✔️ دقيق حبة كاملة 100%
+✔️ يساعد على الهضم والشبع
+✔️ مناسب للدايت
+✔️ بدون إضافات صناعية
+
+    </p>
+<div class="row g-4 justify-content-center mt-4 why-features">
+
+  <div class="col-6 col-md-3">
+    <div class="feature">
+      <div class="circle">
+        <img src="assets/why1.png">
+      </div>
+      <p>100% طبيعي بدون مواد حافظة</p>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="feature">
+      <div class="circle">
+        <img src="assets/why3.png">
+      </div>
+      <p>طازج يومياً</p>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="feature">
+      <div class="circle">
+        <img src="assets/why 4.png">
+      </div>
+      <p>دفع سهل وأمن</p>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="feature">
+      <div class="circle">
+        <img src="assets/why 2.png">
+      </div>
+      <p>توصيل يومي لحد البيت</p>
+    </div>
+  </div>
+
+</div>
+  </div>
+</section>
+
+<!-- FOOTER (زي ما هو بدون تعديل) -->
+<footer id="footer">
+  <div class="container footer-grid">
+
+    <div class="footer-col">
+      <h5 class="ft">عن الطيبات</h5>
+      <p>خبز صحي بدقيق الحبة الكاملة 100% — طازة يوميًا وبدون مواد حافظة </br> يوصلك لحد باب بيتك
+
+(اشتراك بسيط… وراحة كل يوم).</p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="ft">روابط سريعة</h5>
+      <a href="#products">المنتجات</a>
+      <a href="about.html">اعرف عنا</a>
+      <a href="contact.html">تواصل معنا</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="social">
+  <a href="https://tiktok.com" >
+    <i class="bi bi-tiktok"></i>
+  </a>
+  <a href="https://instagram.com" >
+    <i class="bi bi-instagram"></i>
+  </a>
+  <a href="https://facebook.com" >
+    <i class="bi bi-facebook"></i>
+  </a>
+</div>
+    <p> El Taybat Bread 2026 © </p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

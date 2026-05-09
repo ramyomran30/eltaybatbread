@@ -1,0 +1,505 @@
+# discount.html
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احصل على خصم</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:#f8f5f0;
+  color:#2b2b2b;
+}
+
+.discount-section{
+  min-height:100vh;
+  padding:110px 16px 50px;
+}
+
+.discount-box{
+  max-width:700px;
+  margin:auto;
+  background:#fff;
+  border-radius:28px;
+  padding:30px 22px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.discount-badge{
+  width:max-content;
+  margin:auto;
+  background:#f5e3d5;
+  color:#8b5e34;
+  padding:8px 18px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:18px;
+}
+
+.discount-title{
+  text-align:center;
+  font-size:34px;
+  font-weight:900;
+  color:#673b20;
+  line-height:1.4;
+  margin-bottom:10px;
+}
+
+.discount-desc{
+  text-align:center;
+  color:#666;
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:28px;
+}
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.step-card{
+  background:#fff8f1;
+  border:1px solid #f3d1aa;
+  border-radius:20px;
+  padding:18px;
+}
+
+.step-number{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#E6A15C;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.step-card h5{
+  font-size:18px;
+  font-weight:900;
+  color:#673b20;
+  margin-bottom:8px;
+}
+
+.step-card p{
+  margin:0;
+  color:#555;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.socials{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.social-btn{
+  border:none;
+  text-decoration:none;
+  background:#fff;
+  border:1px solid #ead1b6;
+  color:#673b20;
+  border-radius:999px;
+  padding:10px 18px;
+  font-size:14px;
+  font-weight:800;
+  transition:.3s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.social-btn:hover{
+  background:#E6A15C;
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.share-box{
+  margin-top:24px;
+  background:#fff3e6;
+  border:1px solid #f3c28f;
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+}
+
+.share-box h4{
+  font-size:22px;
+  font-weight:900;
+  color:#673b20;
+  margin-bottom:10px;
+}
+
+.share-box p{
+  color:#555;
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+.share-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#E6A15C;
+  color:#fff;
+  text-decoration:none;
+  padding:12px 24px;
+  border-radius:999px;
+  font-weight:900;
+  transition:.3s;
+}
+
+.share-btn:hover{
+  background:#d88d44;
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.discount-types{
+  margin-top:28px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.discount-item{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+}
+
+.discount-item h5{
+  font-size:17px;
+  font-weight:900;
+  color:#673b20;
+  margin-bottom:8px;
+}
+
+.discount-item span{
+  font-size:28px;
+  font-weight:900;
+  color:#E6A15C;
+}
+
+.whatsapp-box{
+  margin-top:30px;
+  text-align:center;
+}
+
+.whatsapp-btn{
+  width:100%;
+  max-width:340px;
+  margin:auto;
+  border:none;
+  background:linear-gradient(135deg,#25D366,#1ea952);
+  color:#fff;
+  border-radius:999px;
+  padding:12px;
+  font-size:14px;
+  font-weight:900;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:.3s;
+}
+
+.whatsapp-btn:hover{
+  transform:translateY(-2px);
+  color:#fff;
+}
+
+.note{
+  text-align:center;
+  margin-top:14px;
+  color:#777;
+  font-size:12px;
+}
+
+@media(max-width:768px){
+
+  .discount-box{
+    padding:22px 16px;
+    border-radius:22px;
+  }
+
+  .discount-title{
+    font-size:26px;
+  }
+
+  .discount-desc{
+    font-size:13px;
+  }
+
+  .steps-grid,
+  .discount-types{
+    grid-template-columns:1fr;
+  }
+
+  .step-card h5{
+    font-size:16px;
+  }
+
+  .step-card p{
+    font-size:13px;
+  }
+
+  .social-btn{
+    width:100%;
+    justify-content:center;
+  }
+
+  .share-box h4{
+    font-size:18px;
+  }
+
+  .discount-item span{
+    font-size:24px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <a class="brand" href="index.html">
+    <img src="assets/logo.png.png">
+  </a>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+    <a href="index.html#products" onclick="closeMenu()">المنتجات</a>
+    <a href="about.html" onclick="closeMenu()">اعرف عنا</a>
+    <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+  </div>
+</header>
+
+<section class="discount-section">
+
+  <div class="discount-box">
+
+    <div class="discount-badge">
+      عروض وخصومات حصرية 🎉
+    </div>
+
+    <h1 class="discount-title">
+      احصل على خصم حتى 10%
+    </h1>
+
+    <p class="discount-desc">
+      نفّذ الخطوات التالية للحصول على برومو كود الخصم الخاص بك
+      واستمتع بخبز صحي طازج يوميًا بأفضل سعر.
+    </p>
+
+    <div class="steps-grid">
+
+      <div class="step-card">
+        <div class="step-number">1</div>
+
+        <h5>
+          تابع صفحاتنا
+        </h5>
+
+        <p>
+          اعمل Follow على صفحاتنا على السوشيال ميديا
+        </p>
+
+        <div class="socials">
+
+          <a href="#" class="social-btn">
+            <i class="bi bi-instagram"></i>
+            Instagram
+          </a>
+
+          <a href="#" class="social-btn">
+            <i class="bi bi-tiktok"></i>
+            TikTok
+          </a>
+
+          <a href="#" class="social-btn">
+            <i class="bi bi-facebook"></i>
+            Facebook
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+
+        <h5>
+          شارك البوست المثبت
+        </h5>
+
+        <p>
+          اعمل Share للبوست المثبت على Story أو WhatsApp Status
+          ثم أرسل Screenshot على واتساب للحصول على كود الخصم.
+        </p>
+
+        <div style="margin-top:16px; text-align:center;">
+
+          <a href="#" class="share-btn">
+            <i class="bi bi-share-fill"></i>
+            الانتقال إلى البوست
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="discount-types">
+
+      <div class="discount-item">
+        <h5>
+          خصم الباقات الأسبوعية
+        </h5>
+
+        <span>
+          10%
+        </span>
+      </div>
+
+      <div class="discount-item">
+        <h5>
+          خصم الباقات الشهرية
+        </h5>
+
+        <span>
+          5%
+        </span>
+      </div>
+
+    </div>
+
+    <div class="whatsapp-box">
+
+      <a
+      href="https://wa.me/201096677288"
+      class="whatsapp-btn">
+
+        <i class="bi bi-whatsapp"></i>
+        إرسال Screenshot على واتساب
+
+      </a>
+
+      <div class="note">
+        سيتم إرسال برومو كود الخصم بعد مراجعة الـ Screenshot
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container footer-grid">
+
+    <div class="footer-col">
+      <h5 class="ft">عن الطيبات</h5>
+      <p>خبز صحي بدقيق الحبة الكاملة 100% — طازة يوميًا وبدون مواد حافظة </br> يوصلك لحد باب بيتك
+
+(اشتراك بسيط… وراحة كل يوم).</p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="ft">روابط سريعة</h5>
+      <a href="#products">المنتجات</a>
+      <a href="about.html">اعرف عنا</a>
+      <a href="contact.html">تواصل معنا</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="social">
+  <a href="https://tiktok.com" >
+    <i class="bi bi-tiktok"></i>
+  </a>
+  <a href="https://instagram.com" >
+    <i class="bi bi-instagram"></i>
+  </a>
+  <a href="https://facebook.com" >
+    <i class="bi bi-facebook"></i>
+  </a>
+</div>
+    <p> El Taybat Bread 2026 © </p>
+  </div>
+</footer>
+<script>
+
+function toggleMenu(){
+
+  document.getElementById("mobileMenu")
+  .classList.toggle("show");
+
+}
+
+function closeMenu(){
+
+  document.getElementById("mobileMenu")
+  .classList.remove("show");
+
+}
+
+document.addEventListener("click", function(e){
+
+  const menu =
+  document.getElementById("mobileMenu");
+
+  const btn =
+  document.querySelector(".menu-btn");
+
+  if(menu && btn){
+
+    if(
+      !menu.contains(e.target) &&
+      !btn.contains(e.target)
+    ){
+
+      menu.classList.remove("show");
+
+    }
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
+

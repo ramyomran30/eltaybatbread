@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>عن الطيبات</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background: #ffe7d2;
+}
+
+footer{
+  margin-top:auto;
+}
+</style>
+<body>
+
+<!-- NAV -->
+<header class="main-header">
+  <button class="menu-btn" onclick="toggleMenu()">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <a class="brand" href="index.html">
+    <img src="assets/logo.png.png">
+  </a>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+    <a href="index.html#products" onclick="closeMenu()">المنتجات</a>
+    <a href="about.html" onclick="closeMenu()">اعرف عنا</a>
+    <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+  </div>
+</header>
+
+<section class="hero text-center" style="padding:120px 20px;">
+  <h2 class="custom-title">
+    <span class="line"></span>
+    عن الطيبات
+    <span class="line"></span>
+  </h2>
+
+  <p style="max-width:700px;margin:auto;line-height:2;" class="p">
+    في الطيبات، هدفنا إننا نوفر لك خبز صحي يومي بجودة ثابتة بدون أي مجهود منك.
+    بنستخدم دقيق الحبة الكاملة ومكونات طبيعية 100% بدون مواد حافظة،
+    وبنوصل لك الخبز طازة يوميًا لحد باب بيتك.
+    <br><br>
+    إحنا مش بنبيع خبز بس… إحنا بنقدم نظام حياة أسهل وصحي ليك ولأسرتك.
+  </p>
+</section>
+
+<footer id="footer">
+  <div class="container footer-grid">
+
+    <div class="footer-col">
+      <h5 class="ft">عن الطيبات</h5>
+      <p>خبز صحي بدقيق الحبة الكاملة 100% — طازة يوميًا وبدون مواد حافظة </br> يوصلك لحد باب بيتك
+
+(اشتراك بسيط… وراحة كل يوم).</p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="ft">روابط سريعة</h5>
+      <a href="#products">المنتجات</a>
+      <a href="about.html">اعرف عنا</a>
+      <a href="contact.html">تواصل معنا</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="social">
+  <a href="https://tiktok.com" >
+    <i class="bi bi-tiktok"></i>
+  </a>
+  <a href="https://instagram.com" >
+    <i class="bi bi-instagram"></i>
+  </a>
+  <a href="https://facebook.com" >
+    <i class="bi bi-facebook"></i>
+  </a>
+</div>
+    <p> El Taybat Bread 2026 © </p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

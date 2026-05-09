@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>checkout</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:#f8f5f0;
+}
+
+/* BOX */
+.checkout-box{
+  max-width:520px;
+  margin:90px auto 30px auto;
+  background:#fff;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* SUCCESS */
+.success-message{
+  display:none;
+  min-height:420px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.success-inner{
+  width:100%;
+}
+
+.success-icon{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:#f5e3d5;
+  color:#8b5e34;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+  font-size:34px;
+  font-weight:900;
+}
+
+.success-message h3{
+  color:#8b5e34;
+  font-weight:900;
+  margin-bottom:10px;
+}
+
+.success-message p{
+  color:#555;
+  font-size:14px;
+}
+
+/* ERROR */
+.error-text{
+  color:#dc2626;
+  font-size:12px;
+  margin-top:5px;
+  display:none;
+}
+
+.input-error{
+  border-color:#dc2626 !important;
+}
+
+/* INPUT */
+.input-group-custom{
+  margin-bottom:10px;
+}
+
+.input-group-custom input,
+.input-group-custom select{
+  width:100%;
+  padding:9px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:13px;
+}
+
+/* ROW */
+.row-2{
+  display:flex;
+  gap:8px;
+}
+
+/* SWITCH */
+.switch{
+  display:flex;
+  gap:8px;
+  padding-top:5px;
+}
+
+.switch button{
+  flex:1;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  background:#fff;
+  font-size:13px;
+  font-weight:700;
+  color:#000;
+}
+
+.switch button.active{
+  background:#E6A15C;
+  color:#fff;
+  border:none;
+}
+
+/* PAYMENT INFO */
+.payment-info{
+  background:#fff3e6;
+  border:1px solid #f7b569;
+  padding:14px;
+  border-radius:12px;
+  font-size:14px;
+  text-align:center;
+  margin-top:10px;
+  font-weight:700;
+  color:#673b20;
+  margin-bottom:12px;
+}
+
+/* TOTAL */
+.total{
+  text-align:center;
+  font-size:18px;
+  font-weight:900;
+  margin:15px 0;
+}
+
+/* BTN */
+.main-btn{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  background:linear-gradient(135deg, #fdb571, #E6A15C);
+  color:#000;
+  border-radius:999px;
+  border:none;
+  font-weight:800;
+}
+
+/* NOTE */
+.note{
+  color:#d97706;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.6;
+  background:#fff7ed;
+  padding:10px;
+  border-radius:10px;
+}
+
+.phone-group{
+  display:flex;
+  align-items:center;
+  border:1px solid #ddd;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.prefix{
+  background:#f5e3d5;
+  padding:9px 10px;
+  font-weight:700;
+  color:#673b20;
+  border-left:1px solid #ddd;
+}
+
+.phone-group input{
+  border:none;
+  flex:1;
+  padding:9px;
+  outline:none;
+  font-size:13px;
+}
+
+.no-link{
+  color:#673b20 !important;
+  text-decoration:none !important;
+}
+
+.title{
+  text-align:center;
+  font-weight:400;
+  margin-bottom:15px;
+  color:#673b20;
+  text-shadow:0 1px 2px rgba(0,0,0,0.2);
+}
+
+select{
+  color:#000 !important;
+}
+
+select option{
+  color:#000 !important;
+}
+
+/* منع تحويل الأرقام لأزرق في الموبايل */
+
+a[href^="tel"],
+a[href^="tel"]:link,
+a[href^="tel"]:visited,
+a[href^="tel"]:hover,
+a[href^="tel"]:active{
+
+  color:#673b20 !important;
+  text-decoration:none !important;
+
+}
+
+/* أرقام الانستاباي والمحفظة */
+
+.no-link{
+  color:#673b20 !important;
+  text-decoration:none !important;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <a class="brand" href="index.html">
+    <img src="assets/logo.png.png">
+  </a>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+    <a href="index.html#products" onclick="closeMenu()">المنتجات</a>
+    <a href="about.html" onclick="closeMenu()">اعرف عنا</a>
+    <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+  </div>
+</header>
+
+<div class="checkout-box">
+
+  <!-- SUCCESS -->
+  <div class="success-message" id="successMessage">
+    <div class="success-inner">
+      <div class="success-icon">✓</div>
+      <h3>تم تأكيد الطلب بنجاح</h3>
+      <p>سيتم التواصل معك خلال وقت قصير</p>
+    </div>
+  </div>
+
+  <div id="checkoutContent">
+
+    <h2 class="title">لتأكيد الطلب استكمل البيانات الأتية :</h2>
+ <!-- المنتج -->
+ <label>اسم المنتج</label>
+    <div class="input-group-custom" style="margin-top:5px;">
+      
+<select id="productSelect">
+
+  <option value="510">
+    10 رغيف بلدي مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="840">
+    20 رغيف بلدي مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="1260">
+    30 رغيف بلدي مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="1610">
+    40 رغيف بلدي مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="520">
+    بار توست مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="510">
+    10 رغيف فينو مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="840">
+    20 رغيف فينو مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="1260">
+    30 رغيف فينو مخبوز بدقيق الحبة الكاملة
+  </option>
+
+  <option value="1610">
+    40 رغيف فينو مخبوز بدقيق الحبة الكاملة
+  </option>
+
+</select>
+    </div>
+    <!-- الاسم -->
+    <div class="input-group-custom">
+      <input type="text" id="nameInput" placeholder="الاسم بالكامل">
+      <div class="error-text" id="nameError">استكمل البيانات المطلوبة</div>
+    </div>
+
+    <!-- المحافظة + المنطقة -->
+    <div class="row-2">
+      <select>
+        <option>القاهرة</option>
+        <option disabled>الإسكندرية (قريباً)</option>
+      <option disabled>بورسعيد (قريباً)</option>
+      <option disabled>دمياط (قريباً)</option>
+      <option disabled>الإسماعيلية (قريباً)</option>
+      <option disabled>المنصورة (قريباً)</option>
+      </select>
+
+      <select>
+        <option>مصر الجديدة</option>
+        <option>مدينة نصر</option>
+        <option>الشروق</option>
+        <option>مدينتي</option>
+        <option>الرحاب</option>
+        <option>التجمع الخامس</option>
+      </select>
+    </div>
+
+    <!-- العنوان -->
+    <div class="input-group-custom">
+      <input type="text" id="addressInput" placeholder="العنوان بالتفصيل">
+      <div class="error-text" id="addressError">استكمل البيانات المطلوبة</div>
+    </div>
+
+    <!-- رقم التواصل -->
+    <div class="input-group-custom phone-group">
+      <span class="prefix">+2</span>
+      <input type="text" id="phone" placeholder="رقم للتواصل">
+    </div>
+
+    <div class="error-text" id="phoneError">
+      استكمل البيانات المطلوبة
+    </div>
+
+    <!-- واتساب -->
+    <div class="input-group-custom phone-group">
+      <span class="prefix">+2</span>
+      <input type="text" id="whatsapp" placeholder="رقم الواتساب">
+    </div>
+
+    <div class="error-text" id="whatsappError">
+      استكمل البيانات المطلوبة
+    </div>
+
+
+    <!-- نظام الدفع -->
+    <label>نظام الدفع</label>
+
+    <div class="switch" id="paymentSwitch">
+      <button class="active" data-value="weekly">أسبوعي</button>
+      <button data-value="monthly">شهري</button>
+    </div>
+<!-- PROMO CODE -->
+<div class="input-group-custom">
+
+  <label style="margin-bottom:6px; margin-top:10px;">
+    برومو كود (اختياري)
+  </label>
+
+  <div style="display:flex; gap:8px;">
+
+    <input type="text" id="promoInput" placeholder="ادخل البرومو كود" style="flex:1;">
+
+    <button
+  type="button"
+  id="applyPromo"
+  style="
+  border:none;
+  background:#E6A15C;
+  color:#fff;
+  border-radius:10px;
+  padding:0 10px;
+  font-size:12px;
+  height:38px;
+  min-width:70px;
+  font-weight:800;
+  "
+>
+  تطبيق
+</button>
+
+  </div>
+
+  <div
+    id="promoMessage"
+    style="
+    margin-top:6px;
+    font-size:12px;
+    font-weight:700;
+    display:none;">
+    </div>
+    
+<div style="text-align:right; padding-right:4px;">
+
+  <a href="discount.html"
+  style="
+    font-size:12px;
+    color:#e37a10;
+    font-weight:700;
+    text-decoration:underline;">
+
+    ازاي أخد خصم؟
+
+  </a>
+
+</div>
+<div class="note">
+      <strong style="color:#000; font-weight:600;">
+        طريقة الطلب
+      </strong><br>
+
+      <span style="color:#F00; font-weight:600;">
+        يبدأ تنفيذ طلبك بعد 7 أيام من تأكيد الطلب<br>
+        السعر شامل توصيل يومي مجاني<br>
+        الدفع أسبوعي أو شهري فقط
+      </span>
+    </div>
+
+ <div class="total" id="totalPrice">
+      الإجمالي: 0 جنيه
+
+    </div>
+    <!-- طريقة الدفع -->
+    <label class="mt-2">طريقة الدفع</label>
+
+    <div class="switch" id="payMethod">
+      <button class="active" data-type="insta">InstaPay</button>
+      <button data-type="wallet">محفظة</button>
+    </div>
+
+    <!-- بيانات التحويل -->
+    <div class="payment-info" id="paymentInfo">
+      لتأكيد الطلب يرجي تحويل المبلغ الاجمالي علي : <br>
+      InstaPay:
+      <span class="no-link">01038484830</span>
+    </div>
+
+    <!-- رقم التحويل -->
+    <div class="input-group-custom">
+      <input type="text" id="transferInput"
+      placeholder="رقم الحساب أو المحفظة المحول منها">
+
+      <div class="error-text" id="transferError">
+        استكمل البيانات المطلوبة
+      </div>
+    </div>
+
+    
+</div>
+   
+
+    <button class="main-btn">
+      تأكيد الطلب
+    </button>
+
+  </div>
+
+</div>
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container footer-grid">
+
+    <div class="footer-col">
+      <h5 class="ft">عن الطيبات</h5>
+      <p>خبز صحي بدقيق الحبة الكاملة 100% — طازة يوميًا وبدون مواد حافظة </br> يوصلك لحد باب بيتك
+
+(اشتراك بسيط… وراحة كل يوم).</p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="ft">روابط سريعة</h5>
+      <a href="#products">المنتجات</a>
+      <a href="about.html">اعرف عنا</a>
+      <a href="contact.html">تواصل معنا</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="social">
+  <a href="https://tiktok.com" >
+    <i class="bi bi-tiktok"></i>
+  </a>
+  <a href="https://instagram.com" >
+    <i class="bi bi-instagram"></i>
+  </a>
+  <a href="https://facebook.com" >
+    <i class="bi bi-facebook"></i>
+  </a>
+</div>
+    <p> El Taybat Bread 2026 © </p>
+  </div>
+</footer>
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+/* السعر الأسبوعي القادم من المنتج */
+let basePrice = Number(params.get("price")) || 510;
+
+/* نوع الدفع */
+let paymentType = "weekly";
+
+/* الخصم */
+let discount = 0;
+
+/* أكواد الخصم */
+const weeklyPromoCodes = [
+  "BREAD10",
+  "HEALTH25",
+  "TAKE10",
+  "SAVEWEEK",
+  "FIT2026",
+  "GOLD10",
+  "DAILYFIT",
+  "WHEAT10",
+  "VIPWEEK",
+  "NATURAL10"
+];
+
+const monthlyPromoCodes = [
+  "MONTHLY5",
+  "SAVE5NOW",
+  "HEALTH5",
+  "BREADVIP",
+  "FITMONTH",
+  "SMART5",
+  "WELLNESS",
+  "ORGANIC5",
+  "PREMIUM5",
+  "GOODLIFE"
+];
+
+const totalBox = document.getElementById("totalPrice");
+
+const payInfo = document.getElementById("paymentInfo");
+
+/* اسم المنتج القادم من صفحة المنتج */
+const currentName =
+decodeURIComponent(params.get("name") || "").trim();
+
+/* SELECT */
+const productSelect =
+document.getElementById("productSelect");
+
+/* تحديد المنتج تلقائي */
+if(currentName){
+
+  for(let option of productSelect.options){
+
+    if(option.textContent.trim() === currentName){
+
+      option.selected = true;
+
+      basePrice = Number(option.value);
+
+      break;
+
+    }
+
+  }
+
+}
+
+/* حساب السعر */
+
+function calculate(){
+
+  let originalTotal =
+  paymentType === "weekly"
+  ? basePrice
+  : basePrice * 4;
+
+  let finalTotal = originalTotal;
+
+  /* الخصم */
+  if(discount > 0){
+
+    finalTotal =
+    originalTotal -
+    (originalTotal * discount / 100);
+
+    totalBox.innerHTML = `
+
+      <div style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:4px;
+      ">
+
+        <span style="
+          font-size:14px;
+          color:#888;
+          text-decoration:line-through;
+          font-weight:700;
+        ">
+          ${originalTotal} جنيه
+        </span>
+
+        <span style="
+          font-size:18px;
+font-weight:900;
+color:#000;
+        ">
+          الإجمالي بعد الخصم:
+          ${Math.round(finalTotal)} جنيه
+        </span>
+
+      </div>
+
+    `;
+
+  }
+
+  else{
+
+    totalBox.innerHTML = `
+
+      <span style="
+        font-size:22px;
+        font-weight:900;
+        color:#000;
+      ">
+        الإجمالي:
+        ${originalTotal} جنيه
+      </span>
+
+    `;
+
+  }
+
+}
+
+/* تشغيل أول مرة */
+calculate();
+
+/* تغيير المنتج */
+productSelect.addEventListener("change", function(){
+
+  basePrice = Number(this.value);
+
+  calculate();
+
+});
+
+/* تطبيق البروموكود */
+
+function applyPromoCode(){
+
+  const promoInput =
+  document.getElementById("promoInput");
+
+  const promoMessage =
+  document.getElementById("promoMessage");
+
+  const code =
+  promoInput.value.trim().toUpperCase();
+
+  discount = 0;
+
+  /* خصم أسبوعي */
+  if(
+    paymentType === "weekly" &&
+    weeklyPromoCodes.includes(code)
+  ){
+
+    discount = 10;
+
+    promoMessage.style.display = "block";
+
+    promoMessage.style.color = "green";
+
+    promoMessage.textContent =
+    "تم تطبيق خصم 10% بنجاح";
+
+  }
+
+  /* خصم شهري */
+  else if(
+    paymentType === "monthly" &&
+    monthlyPromoCodes.includes(code)
+  ){
+
+    discount = 5;
+
+    promoMessage.style.display = "block";
+
+    promoMessage.style.color = "green";
+
+    promoMessage.textContent =
+    "تم تطبيق خصم 5% بنجاح";
+
+  }
+
+  else{
+
+    promoMessage.style.display = "block";
+
+    promoMessage.style.color = "#dc2626";
+
+    promoMessage.textContent =
+    "البرومو كود غير صالح";
+
+  }
+
+  calculate();
+
+}
+
+const applyPromoBtn =
+document.getElementById("applyPromo");
+
+if(applyPromoBtn){
+
+  applyPromoBtn.addEventListener(
+    "click",
+    applyPromoCode
+  );
+
+}
+
+/* SWITCH PAYMENT TYPE */
+document.querySelectorAll("#paymentSwitch button")
+.forEach(btn=>{
+
+  btn.onclick = ()=>{
+
+    document.querySelectorAll("#paymentSwitch button")
+    .forEach(b=>b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    paymentType = btn.dataset.value;
+
+    applyPromoCode();
+
+  }
+
+});
+
+/* SWITCH PAYMENT METHOD */
+document.querySelectorAll("#payMethod button")
+.forEach(btn=>{
+
+  btn.onclick = ()=>{
+
+    document.querySelectorAll("#payMethod button")
+    .forEach(b=>b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    if(btn.dataset.type === "insta"){
+
+      payInfo.innerHTML =
+      'لتأكيد الطلب يرجي تحويل المبلغ الاجمالي علي : <br> InstaPay: <span class="no-link">01038484830</span>';
+
+    }else{
+
+      payInfo.innerHTML =
+      'لتأكيد الطلب يرجي تحويل المبلغ الاجمالي علي : <br> رقم المحفظة: <span class="no-link">01038484861</span>';
+
+    }
+
+  }
+
+});
+
+/* VALIDATION */
+document.querySelector(".main-btn")
+.addEventListener("click", function(e){
+
+  let valid = true;
+
+  const name =
+  document.getElementById("nameInput");
+
+  const address =
+  document.getElementById("addressInput");
+
+  const phone =
+  document.getElementById("phone");
+
+  const whatsapp =
+  document.getElementById("whatsapp");
+
+  const transfer =
+  document.getElementById("transferInput");
+
+  document.querySelectorAll(".error-text")
+  .forEach(el=>el.style.display="none");
+
+  document.querySelectorAll("input")
+  .forEach(el=>el.classList.remove("input-error"));
+
+  function showError(input,error){
+
+    input.classList.add("input-error");
+
+    document.getElementById(error)
+    .style.display="block";
+
+    valid = false;
+
+  }
+
+  if(name.value.trim() === ""){
+    showError(name,"nameError");
+  }
+
+  if(address.value.trim() === ""){
+    showError(address,"addressError");
+  }
+
+  if(phone.value.trim().length < 8){
+    showError(phone,"phoneError");
+  }
+
+  if(whatsapp.value.trim().length < 8){
+    showError(whatsapp,"whatsappError");
+  }
+
+  if(transfer.value.trim() === ""){
+    showError(transfer,"transferError");
+  }
+
+  if(!valid){
+    e.preventDefault();
+    return;
+  }
+
+  localStorage.setItem("orderDone","true");
+
+  const payment =
+  document.querySelector("#paymentSwitch .active")
+  .textContent;
+
+  const payMethod =
+  document.querySelector("#payMethod .active")
+  .textContent;
+
+  const message = `
+طلب جديد 🥖
+
+👤 الاسم: ${name.value}
+
+📞 رقم التواصل: ${phone.value}
+
+📱 واتساب: ${whatsapp.value}
+
+📍 العنوان: ${address.value}
+
+🍞 المنتج:
+${productSelect.options[productSelect.selectedIndex].text}
+
+💳 نظام الدفع: ${payment}
+
+💰 طريقة الدفع: ${payMethod}
+
+${totalBox.textContent}
+`;
+
+  window.open(
+  `https://wa.me/201096677288?text=${encodeURIComponent(message)}`,
+  "_blank"
+  );
+
+});
+
+/* SUCCESS */
+window.addEventListener("focus", function(){
+
+  if(localStorage.getItem("orderDone") === "true"){
+
+    document.getElementById("checkoutContent")
+    .style.display = "none";
+
+    document.getElementById("successMessage")
+    .style.display = "flex";
+
+    localStorage.removeItem("orderDone");
+
+  }
+
+});
+
+/* MENU */
+function toggleMenu(){
+
+  document.getElementById("mobileMenu")
+  .classList.toggle("show");
+
+}
+
+function closeMenu(){
+
+  document.getElementById("mobileMenu")
+  .classList.remove("show");
+
+}
+
+document.addEventListener("click", function(e){
+
+  const menu =
+  document.getElementById("mobileMenu");
+
+  const btn =
+  document.querySelector(".menu-btn");
+
+  if(menu && btn){
+
+    if(
+      !menu.contains(e.target) &&
+      !btn.contains(e.target)
+    ){
+
+      menu.classList.remove("show");
+
+    }
+
+  }
+
+});
+
+</script>
+</body>
+</html>
